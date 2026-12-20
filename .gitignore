@@ -1,0 +1,7 @@
+build/
+data/cdr.jsonl
+node_modules/
+dist/
+.env
+__pycache__/
+.pytest_cache/
