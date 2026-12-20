@@ -1,0 +1,4 @@
+cellId,lat,lon,label
+# sample rows only - replace with real tower data
+CELL-001,34.0151,71.5249,Sample Peshawar
+CELL-002,33.6844,73.0479,Sample Islamabad

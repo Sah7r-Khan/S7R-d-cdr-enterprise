@@ -1,0 +1,25 @@
+# Runs the three JDK-only services on a shared volume. Not yet tested under Docker.
+# Postgres, Neo4j and Kafka are intentionally NOT included: no service uses them yet.
+x-common: &common
+  build: { context: .., dockerfile: infra/Dockerfile }
+  environment:
+    CDR_API_KEY: ${CDR_API_KEY:-}
+    CDR_CORS_ORIGIN: ${CDR_CORS_ORIGIN:-*}
+  volumes: [ "cdrdata:/app/store" ]
+
+services:
+  ingestion:
+    <<: *common
+    command: ["com.cdr.ingestion.IngestionApp"]
+    ports: ["8081:8081"]
+  analytics:
+    <<: *common
+    command: ["com.cdr.analytics.AnalyticsApp"]
+    ports: ["8082:8082"]
+  geo:
+    <<: *common
+    command: ["com.cdr.geo.GeoApp"]
+    ports: ["8083:8083"]
+
+volumes:
+  cdrdata:
