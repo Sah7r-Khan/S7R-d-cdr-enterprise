@@ -1,5 +1,7 @@
 # S7R-d cdr-enterprise
 
+[![CI](https://github.com/Sah7r-Khan/S7R-d-cdr-enterprise/actions/workflows/ci.yml/badge.svg)](https://github.com/Sah7r-Khan/S7R-d-cdr-enterprise/actions/workflows/ci.yml)
+
 A small, dependency-free microservice version of S7R-d's call-record analytics: ingest call detail records (CDRs), score caller risk, and see activity by cell tower in a React dashboard. By **S7R-d [Built Different]**.
 
 For the full Postgres + Neo4j call-graph pipeline see [S7R-d-cdr-intel](https://github.com/Sah7r-Khan/S7R-d-cdr-intel). This repo is the lightweight multi-service layout.
@@ -17,8 +19,8 @@ All three share an append-only JSON-lines file (`CDR_STORE`, default `data/cdr.j
 ## Run
 
 ```bash
-./scripts/test.sh      # build, Java smoke tests, Python tests
-./scripts/run-all.sh   # start all three services
+bash scripts/test.sh      # build, Java smoke tests, Python tests
+bash scripts/run-all.sh   # start all three services
 
 curl -X POST localhost:8081/ingest -d '{"caller":"923001111111","receiver":"923002222222","imei":"123456789012345","cellId":"CELL-001","network":"X","callTime":"2026-01-05T14:30:00","duration":120}'
 curl localhost:8082/analytics/risk
@@ -40,6 +42,6 @@ Scores are transparent rules, not a trained model: mostly very short calls, call
 
 ## Status
 
-- Tested: Java smoke test (ingest, validation, analytics, geo), Python tests, dashboard production build.
+- Tested: Java smoke test (ingest, validation, analytics, geo), Python tests, dashboard production build. All of these run on every push in GitHub Actions.
 - Not yet tested: `infra/docker-compose.yml` under Docker.
 - Not included yet: Postgres/Neo4j/Kafka/Redis storage and streaming (the original scaffold listed them but nothing used them), user accounts.
