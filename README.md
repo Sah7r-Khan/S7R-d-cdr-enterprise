@@ -6,6 +6,12 @@ A small, dependency-free microservice version of S7R-d's call-record analytics: 
 
 For the full Postgres + Neo4j call-graph pipeline see [S7R-d-cdr-intel](https://github.com/Sah7r-Khan/S7R-d-cdr-intel). This repo is the lightweight multi-service layout.
 
+## Screenshots
+
+![CDR dashboard](dashboard.png)
+
+_Screenshot uses synthetic sample data._
+
 ## Services
 
 | Service | Port | Endpoints |
